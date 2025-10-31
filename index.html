@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>مدیریت موقعیت‌های اختیار</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-layout">
+    <aside class="left-pane">
+      <header class="pane-header">
+        <h1 id="selectedSymbol">انتخاب نماد</h1>
+        <button id="backToList" class="link-button">لیست نمادها</button>
+      </header>
+
+      <section class="chart-card">
+        <div class="card-header">
+          <h2>نمودار تغییرات OI</h2>
+          <div class="chart-controls">
+            <label for="timeRange">بازه</label>
+            <select id="timeRange">
+              <option value="7">۷ روز</option>
+              <option value="14">۱۴ روز</option>
+              <option value="30">۳۰ روز</option>
+            </select>
+          </div>
+        </div>
+        <canvas id="symbolChart" height="280"></canvas>
+      </section>
+    </aside>
+
+    <main class="right-pane">
+      <section class="controls-panel">
+        <div class="search-group">
+          <label for="symbolSearch">جستجوی نماد</label>
+          <input type="text" id="symbolSearch" placeholder="مثلاً خودرو، فولاد">
+        </div>
+        <div class="moving-average-group">
+          <label for="movingAverage">میانگین متحرک (روز)</label>
+          <select id="movingAverage">
+            <option value="0">خام</option>
+            <option value="5">۵</option>
+            <option value="10">۱۰</option>
+            <option value="20">۲۰</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="table-wrapper">
+        <header class="table-header">
+          <h2>تحلیل نمادها</h2>
+          <span id="lastUpdated" class="meta"></span>
+        </header>
+        <table id="symbolsTable">
+          <thead>
+            <tr>
+              <th>نماد</th>
+              <th data-tooltip="نسب پولی که معامله‌گران پرداخت کرده‌اند به قیمت سهم">P/M</th>
+              <th data-tooltip="درصد اختلاف سه‌ماهه (بدون تعدیل)">اختلاف از سقف</th>
+              <th data-tooltip="اختلاف قیمت از اولین کف (بدون تعدیل)">ریسک</th>
+              <th>حجم هفتگی</th>
+              <th>حجم ماهانه</th>
+              <th>خرید</th>
+              <th>فروش</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div id="noResults" class="empty-state">موردی یافت نشد.</div>
+      </section>
+    </main>
+  </div>
+
+  <section class="bottom-bars">
+    <header class="bottom-bars__header">
+      <h2>۱۰ نماد پرحجم</h2>
+    </header>
+    <div class="bottom-bars__chart">
+      <canvas id="volumeBarChart" height="200"></canvas>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
